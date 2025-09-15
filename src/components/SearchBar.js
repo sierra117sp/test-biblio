@@ -33,14 +33,18 @@ const Button = styled.button`
   }
 `;
 
-const SearchBar = () => {
+const SearchBar = ({ onSearch }) => {
   const [artist, setArtist] = useState('');
   const dispatch = useDispatch();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (artist.trim()) {
-      dispatch(fetchSongs(artist.trim()));
+      if (onSearch) {
+        onSearch(artist.trim());
+      } else {
+        dispatch(fetchSongs(artist.trim()));
+      }
     }
   };
 
